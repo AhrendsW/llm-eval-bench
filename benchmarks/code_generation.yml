@@ -1,0 +1,14 @@
+- prompt: "Write a Python function that returns the factorial of a number."
+  expected_answer: "def factorial(n): return 1 if n <= 1 else n * factorial(n - 1)"
+
+- prompt: "Write a Python function to check if a string is a palindrome."
+  expected_answer: "def is_palindrome(s): return s == s[::-1]"
+
+- prompt: "Write a Python function to find the maximum element in a list."
+  expected_answer: "def find_max(lst): return max(lst)"
+
+- prompt: "Write a Python function that reverses a string."
+  expected_answer: "def reverse_string(s): return s[::-1]"
+
+- prompt: "Write a Python function to compute the sum of a list of numbers."
+  expected_answer: "def sum_list(lst): return sum(lst)"
