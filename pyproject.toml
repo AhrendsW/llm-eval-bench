@@ -1,0 +1,51 @@
+[project]
+name = "llm-eval-bench"
+version = "0.1.0"
+description = "LLM evaluation framework with Agno agents as judges and teams."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+    "agno",
+    "openai",
+    "pydantic",
+    "typer",
+    "rich",
+    "pydantic-settings",
+    "structlog",
+    "pyyaml",
+]
+
+[project.scripts]
+eval-bench = "src.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "pytest-asyncio",
+    "ruff",
+    "mypy",
+    "types-pyyaml",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
